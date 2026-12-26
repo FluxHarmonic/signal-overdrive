@@ -4,7 +4,8 @@
 // the tree and rewritten the wasm URL. Runs, in order, stopping at the first
 // failure:
 //   1. scripts/build-news.mjs news TREE        /news/, its feeds, the landing's latest post
-//   2. scripts/prepare-pwa.mjs TREE/drive      the PWA shell and its precache inventory
+//   2. scripts/web-notices TREE                /LICENSE.txt and /NOTICE.txt with the license texts
+//   3. scripts/prepare-pwa.mjs TREE/drive      the PWA shell and its precache inventory
 // The news never touches /drive/, so the PWA inventory is the same either way;
 // it runs last as before, on the finished game directory.
 //
@@ -16,7 +17,14 @@ import { fileURLToPath } from "node:url";
 const [TREE] = process.argv.slice(2);
 if (!TREE) { console.error("stage-hook: usage: stage-hook.mjs TREE"); process.exit(2); }
 const here = path.dirname(fileURLToPath(import.meta.url));
-for (const [script, ...args] of [["build-news.mjs", "news", TREE], ["prepare-pwa.mjs", path.join(TREE, "drive")]]) {
-  const r = spawnSync(process.execPath, [path.join(here, script), ...args], { stdio: "inherit" });
-  if (r.status !== 0) { console.error(`stage-hook: ${script} failed (${r.status ?? r.signal})`); process.exit(1); }
+const node = (script, ...args) => [process.execPath, path.join(here, script), ...args];
+for (const [program, ...args] of [
+  node("build-news.mjs", "news", TREE),
+  [path.join(here, "web-notices"), path.resolve(TREE)],
+  node("prepare-pwa.mjs", path.join(TREE, "drive")),
+]) {
+  // from / so that sigil does not load this project and its locked libraries
+  const cwd = program.endsWith("web-notices") ? "/" : undefined;
+  const r = spawnSync(program, args, { stdio: "inherit", cwd });
+  if (r.status !== 0) { console.error(`stage-hook: ${[program, ...args].join(" ")} failed (${r.status ?? r.signal ?? r.error})`); process.exit(1); }
 }

@@ -1,0 +1,44 @@
+#!/usr/bin/env sigil
+;;; web-notices DIR - put the license and the third-party notices into a web tree.
+;;;
+;;;   (cd / && "$OLDPWD/scripts/web-notices" "$OLDPWD/DIR")
+;;;
+;;; Start it from / with full paths, as above: inside the project, a sigil
+;;; much newer than the locked libraries refuses to run.
+;;;
+;;; Writes DIR/LICENSE.txt (the root LICENSE) and DIR/NOTICE.txt (the root
+;;; NOTICE, followed by every text in LICENSES/). The .txt names make a static
+;;; host serve them as text. DIR is a staged site or a web build that is about
+;;; to be packed.
+(import (sigil list))
+
+(define args (script-args))
+(unless (= (length args) 1)
+  (eprintln "usage: web-notices DIR")
+  (exit 2))
+
+(define root (dirname (realpath (script-dir))))
+(define dir (car args))
+(unless (directory? dir)
+  (eprintln "web-notices: ~a is not a directory" dir)
+  (exit 1))
+
+(define texts
+  (list-sort string<?
+             (filter (lambda (name) (ends-with? name ".txt"))
+                     (directory-list (path root "LICENSES")))))
+(when (null? texts)
+  (eprintln "web-notices: LICENSES/ has no texts")
+  (exit 1))
+
+(define rule (make-string 78 #\=))
+
+(define (section name)
+  (str "\n\n" rule "\nLICENSES/" name "\n" rule "\n\n"
+       (read-text (path root "LICENSES" name))))
+
+(write-text (path dir "LICENSE.txt") (read-text (path root "LICENSE")))
+(write-text (path dir "NOTICE.txt")
+            (str (read-text (path root "NOTICE"))
+                 (string-join (map section texts) "")))
+(eprintln "web-notices: LICENSE.txt and NOTICE.txt with ~a texts in ~a" (length texts) dir)

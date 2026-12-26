@@ -149,7 +149,7 @@ The code is GPL-3.0-or-later (`LICENSE`). The art, the music and the
 content are CC-BY-4.0 (`assets/LICENSE`), credit David Wilson / Flux
 Harmonic, except the reserved marks in `assets/RESERVED.md`: the name, the
 logo and the Flux Harmonic mark. The third-party notices, including the
-site's font, are in `NOTICE`.
+site's font, are in `NOTICE`, and the license texts in `LICENSES/`.
 
 ## Links
 

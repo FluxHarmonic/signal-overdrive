@@ -59,7 +59,7 @@ cp "$release_dir/bin/signal-overdrive" "$payload/bin/"
 # Dereference link-assets' build-tree symlinks: the pack must contain the
 # actual art, audio and license bytes, not paths back into a checkout.
 cp -RL "$release_dir/assets" "$payload/assets"
-cp LICENSE NOTICE "$payload/"
+cp -R LICENSE NOTICE LICENSES "$payload/"
 printf '%s\n' "$build_sha" > "$payload/BUILD-SHA"
 sha256sum "$payload/bin/signal-overdrive" | cut -d' ' -f1 > "$payload/BINARY-SHA256"
 sha256sum sigil.lock | cut -d' ' -f1 > "$payload/LOCK-SHA256"
@@ -90,7 +90,7 @@ delivery=$task_work/$pack_name
 mkdir -p "$delivery"
 tar -xf "$pack_file" -C "$delivery"
 [ -x "$delivery/bin/signal-overdrive" ] || die "relocatable launcher missing from pack"
-cp LICENSE NOTICE "$delivery/"
+cp -R LICENSE NOTICE LICENSES "$delivery/"
 cp "$payload/BUILD-SHA" "$payload/BINARY-SHA256" "$payload/LOCK-SHA256" \
    "$payload/ELF.txt" "$payload/ELF-LIBRARIES.txt" "$payload/channels.scm" "$delivery/"
 cat > "$delivery/README.txt" <<TXT
