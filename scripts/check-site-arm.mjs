@@ -71,7 +71,7 @@
 //              does: nothing asked plausible.io for anything, no script ran
 //   privacy    the landing's footer has the privacy line and its link
 //   badge      the footer ends with the Created with Sigil badge: the on-dark
-//              SVG served from this site (nothing from usesigil.org), 78x51,
+//              SVG served from this site (nothing from usesigil.org), 79x51,
 //              decoded, alt "Created with Sigil", linking https://usesigil.org/
 //   analytics  at https://signaloverdrive.net (the stub serves the tree there),
 //              /, the 404 and the game's page each load the script and send a
@@ -852,7 +852,7 @@ try {
 
   // ---- badge (2026-10-23): the footer's Created with Sigil badge ------------------------
   // The footer ends with the on-dark SVG from usesigil.org/badge/, copied into
-  // the site so nothing loads from usesigil.org, at its real size of 78x51,
+  // the site so nothing loads from usesigil.org, at its real size of 79x51,
   // linking https://usesigil.org/.
   {
     const detail = [];
@@ -862,10 +862,10 @@ try {
     if (tags.length !== 1) detail.push(`the footer has ${tags.length} badge links, not 1`);
     if (!/<div class="foot-badge">\s*<a class="created-with-sigil"[^>]*>[\s\S]*?<\/a>\s*<\/div>\s*$/.test(foot)) detail.push(`the footer does not end with the badge on its own foot-badge row`);
     if ((foot.match(/href="https:\/\/usesigil\.org/g) || []).length !== 1) detail.push(`the footer links usesigil.org ${(foot.match(/href="https:\/\/usesigil\.org/g) || []).length} times, not once`);
-    if (tags.length === 1 && !/^<a class="created-with-sigil" href="https:\/\/usesigil\.org\/"><img src="\/created-with-sigil-on-dark\.svg" width="78" height="51" alt="Created with Sigil"><\/a>$/.test(tags[0])) detail.push(`the badge markup changed: ${tags[0]}`);
+    if (tags.length === 1 && !/^<a class="created-with-sigil" href="https:\/\/usesigil\.org\/"><img src="\/created-with-sigil-on-dark\.svg" width="79" height="51" alt="Created with Sigil"><\/a>$/.test(tags[0])) detail.push(`the badge markup changed: ${tags[0]}`);
     const svg = fs.existsSync(path.join(DIR, BADGE)) ? text(BADGE) : "";
     if (!svg) detail.push(`${BADGE} is not in the tree`);
-    else if (!/^<svg [^>]*width="78" height="51"/.test(svg) || !svg.includes("<title>Created with Sigil</title>")) detail.push(`${BADGE} is not the 78x51 badge`);
+    else if (!/^<svg [^>]*width="79" height="51"/.test(svg) || !svg.includes("<title>Created with Sigil</title>")) detail.push(`${BADGE} is not the 79x51 badge`);
     const r = await fetch(`${BASE}/${BADGE}`);
     await r.arrayBuffer();
     if (r.status !== 200 || !/^image\/svg\+xml/.test(r.headers.get("content-type") || "")) detail.push(`/${BADGE} answered ${r.status} ${r.headers.get("content-type")}`);
@@ -892,7 +892,7 @@ try {
       if (b.href !== "https://usesigil.org/") detail.push(`the badge links ${b.href}`);
       if (b.src !== `${BASE}/${BADGE}`) detail.push(`the badge loads ${b.src}, not this site's /${BADGE}`);
       if (b.alt !== "Created with Sigil") detail.push(`the badge's alt is "${b.alt}"`);
-      if (b.w !== 78 || b.h !== 51) detail.push(`the badge draws at ${b.w}x${b.h}, not 78x51`);
+      if (b.w !== 79 || b.h !== 51) detail.push(`the badge draws at ${b.w}x${b.h}, not 79x51`);
       if (!b.last) detail.push(`the badge is not on its own foot-badge row at the end of the footer`);
       if (!b.centered) detail.push(`the badge is not centered in the footer`);
       if (!(b.pad >= 13)) detail.push(`the badge row's padding is ${b.pad} px, under the 13 px clear space`);
@@ -901,7 +901,7 @@ try {
       if (b.off.length) detail.push(`the landing requested ${b.off.join(", ")}`);
     }
     detail.length ? bad("badge", detail.join("; "))
-      : ok("badge", `the footer ends with the 78x51 Created with Sigil badge from this site's /${BADGE}, linking https://usesigil.org/; nothing requested from usesigil.org`);
+      : ok("badge", `the footer ends with the 79x51 Created with Sigil badge from this site's /${BADGE}, linking https://usesigil.org/; nothing requested from usesigil.org`);
   }
   // ---- analytics: at https://signaloverdrive.net, through the stub ---------------------------
   {
